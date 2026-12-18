@@ -15,7 +15,7 @@ case "$(uname -s)" in
   *) OS=linux ;;
 esac
 SKILL="$(abspath "$(dirname "$0")/..")"
-# ☁️ بيئة سحابية / جوال (6 أكتوبر 2026 — قرار ماجد: ما فيه «ما يصير»): بدل ما نوقف، ننبّه ونكمّل بالمسار البديل.
+# ☁️ بيئة سحابية / جوال (6 أكتوبر 2026 — قرار متولي: ما فيه «ما يصير»): بدل ما نوقف، ننبّه ونكمّل بالمسار البديل.
 #    هنا تنزيل موديل وِسبر الأصلي قد يكون محجوب وما فيه واجهة، فنستخدم السلّم بـreferences/any-environment.md
 #    (faster-whisper · MODNet · كروم بلا واجهة + ffmpeg). الجلسة الأولى على الجوال أثبتت إنه يشتغل.
 if [ "$OS" = linux ] && { [ -n "$CLAUDE_SANDBOX" ] || [ ! -d /Applications ]; } && ! curl -sI -m 8 https://openaipublic.azureedge.net >/dev/null 2>&1; then
@@ -27,17 +27,17 @@ fi
 # 🔄 تحديث تلقائي (v2.9): نقارن VERSION المحلي بآخر إصدار على قت هب بصمت (5 ثوانٍ كحد أقصى).
 #    لو فيه أحدث: نطبع سطراً واحداً — وكلود يسأل المستخدم ثم يشغّل: bash scripts/00_setup.sh --update
 SKROOT="$(cd "$(dirname "$0")/.." && pwd)"; LOCALV="$(cat "$SKROOT/VERSION" 2>/dev/null || echo 0)"
-# v4: لو السكل منصّب كـplugin (majed-video) التحديث يكون من مدير الإضافات — مو بالاستبدال اليدوي
+# v4: لو السكل منصّب كـplugin (metwally-video) التحديث يكون من مدير الإضافات — مو بالاستبدال اليدوي
 case "$SKROOT" in */.claude/plugins/*) PLUGIN=1 ;; *) PLUGIN=0 ;; esac
-# 6.12: اسم المتجر من مسار التنصيب (…/plugins/cache/<المتجر>/majed-video/…) — كان مكتوب majed-video ثابت والمتجر صار majed-plugins
-MKT="$(printf '%s' "$SKROOT" | sed -n 's#.*/plugins/cache/\([^/]*\)/.*#\1#p')"; [ -z "$MKT" ] && MKT=majed-plugins
-PLUG_UPD="claude plugin marketplace update $MKT && claude plugin update majed-video@$MKT"
+# 6.12: اسم المتجر من مسار التنصيب (…/plugins/cache/<المتجر>/metwally-video/…) — كان مكتوب metwally-video ثابت والمتجر صار metwally-plugins
+MKT="$(printf '%s' "$SKROOT" | sed -n 's#.*/plugins/cache/\([^/]*\)/.*#\1#p')"; [ -z "$MKT" ] && MKT=metwally-plugins
+PLUG_UPD="claude plugin marketplace update $MKT && claude plugin update metwally-video@$MKT"
 if [ "$1" = "--update" ] && [ "$PLUGIN" = 1 ]; then
   echo "ℹ️ السكل منصّب كـplugin — شغّل: $PLUG_UPD  (ثم افتح جلسة جديدة)"; exit 0
 fi
 if [ "$1" = "--update" ]; then
   TMP="$(mktemp -d)"; echo "⬇️ أنزّل آخر إصدار…"
-  if curl -sL -m 120 -o "$TMP/skill.zip" https://github.com/majedphotos/video-ad-editor/releases/latest/download/video-ad-editor.skill \
+  if curl -sL -m 120 -o "$TMP/skill.zip" https://github.com/MetwallyAi/video-ad-editor/releases/latest/download/video-ad-editor.skill \
      && unzip -q -o "$TMP/skill.zip" -d "$TMP/x" && [ -f "$TMP/x/video-ad-editor/SKILL.md" ]; then
     rsync -a --delete --exclude=bin --exclude=hdr2sdr --exclude=personmask --exclude=facetrack --exclude=node_modules "$TMP/x/video-ad-editor/" "$SKROOT/" \
       && echo "✅ انحدّث السكل إلى v$(cat "$SKROOT/VERSION" 2>/dev/null) — كمّل شغلك عادي" || echo "⚠️ ما قدرت أستبدل الملفات"
@@ -51,7 +51,7 @@ VAEH="${VAE_HOME:-$HOME/.video-ad-editor}"
 if [ ! -s "$VAEH/profile.json" ] && [ -z "$CLOUD" ]; then
   echo "👋 أول مرة: ما فيه ملف تعارف — لازم قبل الخطوة 1 شغّل بالخلفية: python3 scripts/00_onboard.py --work <work>  (تنفتح بكروم؛ مرة وحدة بس)"
 fi
-LATEST="$(curl -sL -m 5 https://api.github.com/repos/majedphotos/video-ad-editor/releases/latest 2>/dev/null | sed -n 's/.*"tag_name": *"v\([0-9.]*\)".*/\1/p' | head -1)"
+LATEST="$(curl -sL -m 5 https://api.github.com/repos/MetwallyAi/video-ad-editor/releases/latest 2>/dev/null | sed -n 's/.*"tag_name": *"v\([0-9.]*\)".*/\1/p' | head -1)"
 if [ -n "$LATEST" ] && [ "$LATEST" != "$LOCALV" ] && [ "$(printf '%s\n%s' "$LOCALV" "$LATEST" | sort -V | tail -1)" = "$LATEST" ]; then
   if [ "$PLUGIN" = 1 ]; then
     echo "🆕 فيه إصدار أحدث من السكل: v$LATEST (عندك v$LOCALV) — اسأل المستخدم، ولو وافق شغّل: $PLUG_UPD  (ثم جلسة جديدة)"

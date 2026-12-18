@@ -23,7 +23,7 @@
   const rrp = (x, y, w, h, r) => { const X = C(); X.beginPath(); X.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); };
   const fmt = n => Math.round(n).toLocaleString('en-US');
   const kfmt = v => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1000 ? (v / 1000).toFixed(1) + 'K' : String(Math.round(v));
-  /* 6.1 (ماجد 20 أكتوبر: «الموشن يخلص مع صوتي ويختفي على طول»): الطلعة 0.4ث بهدوء (كانت 0.25 خطية) وتخلص عند o.e —
+  /* 6.1 (متولي 20 أكتوبر: «الموشن يخلص مع صوتي ويختفي على طول»): الطلعة 0.4ث بهدوء (كانت 0.25 خطية) وتخلص عند o.e —
      فحط o.e = آخر كلمة بجملته + 0.45 (مشاهدك تحرس t>e، فالطلعة لازم تخلص قبلها) */
   const OUTD = 0.4, eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   const out = (t, o) => o.e ? 1 - eio(pr(t, o.e - OUTD, o.e)) : 1;    // تلاشي الخروج

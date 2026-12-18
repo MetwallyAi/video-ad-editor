@@ -55,7 +55,7 @@ def tick(f=2400,dur=0.03):
     s=np.sin(2*np.pi*f*t)*np.exp(-t/0.006)
     return s/(np.max(np.abs(s))+1e-9)
 W1=whoosh(0.34,True); W2=whoosh(0.30,False); TH=thud(); TP=tap()
-# 🎚️ لوحة أصوات موسّعة (v3.7 — طلب ماجد «ابيك تبدع بالمؤثرات الصوتية»): كل صوت لحدث بصري معيّن، مو رشّ
+# 🎚️ لوحة أصوات موسّعة (v3.7 — طلب متولي «ابيك تبدع بالمؤثرات الصوتية»): كل صوت لحدث بصري معيّن، مو رشّ
 def riser(dur=1.2):              # صعود قبل الكشف (ينتهي على لحظة الكشف)
     L=int(dur*SR); t=np.arange(L)/SR; y=lp(rng.randn(L),0.02,0.45); y/=np.max(np.abs(y))+1e-9
     tone=np.sin(2*np.pi*np.cumsum(180+900*(t/dur)**2)/SR)*0.35
@@ -135,7 +135,7 @@ def air(dur=0.5):                 # هواء: نَفَس ناعم (عنصر يط
     if w is not None and dur<=0.6: return w
     return whoosh(max(0.2,float(dur)),True)
 # ═══ 🆕 6.13 المكتبة الكبيرة على الجهاز (MV_SFX_LIB=<مجلد فيه index.json>) — "fx":[[ثانية,"lib:whoosh",مدة بعد الذروة,قوة,"جزء من اسم الملف"]]
-# ⛔ ماجد (ريل بنتا 14 ديسمبر): «أول واحد كان مضبوط بس بعدين استخدمته وايد» — كل صوت من المكتبة مرة وحدة بالريل (لين تخلص الفئة)
+# ⛔ متولي (ريل بنتا 14 ديسمبر): «أول واحد كان مضبوط بس بعدين استخدمته وايد» — كل صوت من المكتبة مرة وحدة بالريل (لين تخلص الفئة)
 # الذروة على الثانية بالضبط. بلا MV_SFX_LIB: الفئة تنزل لأقرب نوع بالبنك (whoosh→swish · hit/punch/boom→impact · tap/click→tick).
 LIBFB={"whoosh":"swish","swish":"swish","hit":"impact","punch":"impact","boom":"impact","thud":"impact","pop":"pop","tap":"tick","click":"tick","slap":"hit"}
 _LIBX=None; _USED={}

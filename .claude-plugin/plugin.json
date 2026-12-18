@@ -1,13 +1,13 @@
 {
-  "name": "majed-video",
+  "name": "metwally-video",
   "version": "6.14.0",
-  "description": "Arabic video editing for Claude Code — 6 skills: talking-head reels, product review reels with voiceover, 3D motion explainers, podcasts, beat-synced montage, covers & thumbnails. DaVinci Resolve is a separate add-on (majed-davinci).",
+  "description": "Arabic video editing for Claude Code — 6 skills: talking-head reels, product review reels with voiceover, 3D motion explainers, podcasts, beat-synced montage, covers & thumbnails. DaVinci Resolve is a separate add-on (davinci-addon).",
   "author": {
-    "name": "Majed Alzaabi",
-    "url": "https://github.com/majedphotos"
+    "name": "Metwally Ai",
+    "url": "https://github.com/MetwallyAi"
   },
-  "homepage": "https://github.com/majedphotos/video-ad-editor",
-  "repository": "https://github.com/majedphotos/video-ad-editor",
+  "homepage": "https://github.com/MetwallyAi/video-ad-editor",
+  "repository": "https://github.com/MetwallyAi/video-ad-editor",
   "license": "MIT",
   "skills": [
     "./"

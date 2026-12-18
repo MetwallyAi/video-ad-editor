@@ -1,0 +1,8 @@
+{
+  "name": "yemen-metwally",
+  "author": "Metwally Ai",
+  "description": "Caption and cover preset for Yemeni/Gulf Arabic reels",
+  "colors": {"primary": "#4c1d95", "accent": "#f59e0b", "highlight": "#0891b2", "text": "#ffffff"},
+  "caption": {"maxWordsPerLine": 4, "highlightSpokenWord": true, "safeArea": "4:5"},
+  "keywords": ["اليمن", "صنعاء", "ذكاء اصطناعي", "Metwally Ai", "سوّي"]
+}

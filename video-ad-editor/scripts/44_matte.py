@@ -7,7 +7,7 @@
    python3 44_matte.py <work> <من فريم> <إلى فريم>          ← يكتب bt/mask (القناع) + bt/person (الشخص بشفافية)
    python3 44_matte.py <work> <من> <إلى> --check              ← يقول كم فريم ناقص وكم ياخذ، بلا شغل
    python3 44_matte.py <work> <من> <إلى> --from-apple         ← ⚡ سريع (ثواني): قصّ الماك نفسه بس ننظّف حوافه
-        (نضيّقه بكسل ونشيل لون الغرفة من الأطراف) — للمقاطع اللي ما فيها شي ورا الراس (قرار ماجد: بيريف نت للي ورا الراس بس)
+        (نضيّقه بكسل ونشيل لون الغرفة من الأطراف) — للمقاطع اللي ما فيها شي ورا الراس (قرار متولي: بيريف نت للي ورا الراس بس)
    الفريمات من bt/src (11_behind_text.js يجهّزها) أو vfr.
    ينادى تلقائياً من 11_behind_text.js (build/stack/cutout/headout/person). MATTE=apple يرجّع قصّ الماك.
 
@@ -84,7 +84,7 @@ for k, i in enumerate(ids):
     Image.fromarray((a * 255).clip(0, 255).astype(np.uint8)).save(os.path.join(MASK, i + ".png"))
     rgba = np.dstack([(F * 255).clip(0, 255), a[..., None] * 255]).astype(np.uint8)
     Image.fromarray(rgba).save(os.path.join(PERS, i + ".png"))
-    if k % 10 == 0:   # 4) لون الغرفة حولك (حلقة برّا حدودك) — للخلفية الجديدة: لون قريب منه ما يطلّع هالة (ملاحظة ماجد)
+    if k % 10 == 0:   # 4) لون الغرفة حولك (حلقة برّا حدودك) — للخلفية الجديدة: لون قريب منه ما يطلّع هالة (ملاحظة متولي)
         sm = a[::4, ::4]; out = sm < 0.02
         from numpy.lib.stride_tricks import sliding_window_view as _sw
         near = np.zeros_like(out)

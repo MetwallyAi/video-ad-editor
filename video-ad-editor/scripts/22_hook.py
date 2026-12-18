@@ -9,7 +9,7 @@
         ← يكتب theme.json ← hook + ينسخ hook-card.js للمجلد ويركّبه بـcompose.html (04/16 يركّبونه وحدهم لو ناقص)
   python3 22_hook.py preview <work>                              ← 4 لقطات للهوك (بداية · 0.3 · آخره · بعده) بورقة وحدة hook_sheet.jpg
   python3 22_hook.py off     <work>                              ← يشيل الهوك
-  python3 22_hook.py perf-sync [--max 150]   ← (6.8) يسحب نسبة التخطي بأول 3 ثواني ووقت المشاهدة لريلاتك من ميتا (قراية بس؛ META_IG_TOKEN + META_IG_USER_ID بالبيئة) ← ~/.majed-video/perf_hooks.json
+  python3 22_hook.py perf-sync [--max 150]   ← (6.8) يسحب نسبة التخطي بأول 3 ثواني ووقت المشاهدة لريلاتك من ميتا (قراية بس؛ META_IG_TOKEN + META_IG_USER_ID بالبيئة) ← ~/.metwally-video/perf_hooks.json
   python3 22_hook.py perf-top [5]            ← أفضل وأسوأ ريلاتك بالتخطي، برابطها (شوف أول 3 ثواني منها). وبعد السحب `check` يطبع معيار حسابك
   python3 22_hook.py overlay <out> "<الهوك>" --theme theme.json --words reel.json [--video reel.mp4] [--pos mid] [...]
         ← لريل **مو** من محرّكاتنا (خط المقابلة بدافنشي/لوتي، أو mp4 جاهز): طبقة شفافة hook.mov (ProRes 4444 بألفا — حطها
@@ -125,7 +125,7 @@ def check(W, hook, quiet=False):
 # ── 📊 أداء الهوك الفعلي من ميتا (6.8): نسبة التخطي بأول 3 ثواني لكل ريل ─────────────────────────────
 # الفاحص (check) ما يقدر يتنبأ بالتخطي من نص الهوك — جُرّب على أكثر من 100 ريل ونمط الكابشن ما فرّق بالتخطي.
 # اللي يفرّق فعلاً: القياس بعد النشر، ومقارنة ريلك الجديد بأفضل وأسوأ ريلاتك. perf-sync يسحبها، perf-top يعرضها، وcheck يطبع المعيار.
-PERF_FILE = os.path.expanduser("~/.majed-video/perf_hooks.json")
+PERF_FILE = os.path.expanduser("~/.metwally-video/perf_hooks.json")
 GRAPH = "https://graph.facebook.com/v27.0"
 
 def _graph_get(url, tok):

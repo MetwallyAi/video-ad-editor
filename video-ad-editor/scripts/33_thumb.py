@@ -59,7 +59,7 @@ if os.path.exists(photo + ".face.json"):   # من الفيديو: الجسم م�
 _im.crop((max(0, _cols[0] - 40), max(0, _top - int(_hb * 0.04)), min(_im.width, _cols[-1] + 40), _bot)).save(bust)
 photo = bust
 th = json.load(open(os.path.join(W, "theme.json"))) if os.path.exists(os.path.join(W, "theme.json")) else {}
-CREAM = "#F0EEE6"   # خلفية كلود الكريمية — قرار ماجد 3 أكتوبر
+CREAM = "#F0EEE6"   # خلفية كلود الكريمية — قرار متولي 3 أكتوبر
 lum = lambda h: sum(int(h.lstrip("#")[i:i + 2], 16) * w for i, w in ((0, .299), (2, .587), (4, .114)))
 bg = arg("--bg") or (th["bg"] if th.get("bg", "").startswith("#") and lum(th["bg"]) > 170 else CREAM)
 light = lum(bg) > 150

@@ -418,7 +418,7 @@ function drawLayout(X, L, x, y, o = {}) {
       if (st.clip || st.reveal != null || st.clipUp != null) {         // masks
         X.beginPath();
         if (st.reveal != null) { const rw = (box.w + 20) * clamp(st.reveal); X.rect(box.x + box.w + 10 - rw, box.y - L.size * .3, rw, box.h + L.size * .6); }   // RTL wipe
-        else if (st.clipUp != null) {   /* 🛠️ 6.5 (بلاغ ماجد): القناع من قياس الكلمة الحقيقي (فوق وتحت الحروف + هامش) — داخلة = تطلع من خط مخفي تحتها،
+        else if (st.clipUp != null) {   /* 🛠️ 6.5 (بلاغ متولي): القناع من قياس الكلمة الحقيقي (فوق وتحت الحروف + هامش) — داخلة = تطلع من خط مخفي تحتها،
              طالعة = تختفي بخط مخفي فوقها، واقفة = بلا قناع (النقاط والذيول ج ي ع كاملة). clipUp:'in'|'out' — أو رقم (قديم): الاتجاه من dy */
           const ph = (st.clipUp === 'in' || st.clipUp === 'out') ? st.clipUp : ((st.dy || 0) > 0.5 ? 'in' : (st.dy || 0) < -0.5 ? 'out' : null);
           if (ph) { const mm = X.measureText(w.text), pad = L.size * 0.14, asc = (mm.actualBoundingBoxAscent || L.size * 0.95) + pad, des = (mm.actualBoundingBoxDescent || L.size * 0.4) + pad, hx = L.size * 0.5;

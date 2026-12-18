@@ -1,13 +1,13 @@
 {
-  "name": "majed-video",
+  "name": "metwally-plugins",
   "owner": {
-    "name": "Majed Alzaabi",
-    "url": "https://github.com/majedphotos"
+    "name": "Metwally Ai",
+    "url": "https://github.com/MetwallyAi"
   },
   "description": "Arabic video editing plugin for Claude Code",
   "plugins": [
     {
-      "name": "majed-video",
+      "name": "metwally-video",
       "source": "./",
       "description": "5 skills: reels from talking videos · 3D motion explainers · podcasts · beat-synced montage · covers & thumbnails"
     }
