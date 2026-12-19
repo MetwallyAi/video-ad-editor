@@ -39,6 +39,16 @@ claude plugin marketplace add MetwallyAi/video-ad-editor
 claude plugin install metwally-video@metwally-plugins
 ```
 
+### لقطات التثبيت في Claude
+
+<p align="center"><img src="_pkg/start-steps.png" alt="خطوات البدء" width="100%"></p>
+<p align="center"><img src="_pkg/step-1-settings.jpg" alt="Settings" width="360"> <img src="_pkg/step-2-plugins.jpg" alt="Plugins" width="360"></p>
+<p align="center"><img src="_pkg/step-3-add-marketplace.jpg" alt="Add marketplace" width="360"> <img src="_pkg/step-5-manage.jpg" alt="Manage marketplaces" width="360"></p>
+<p align="center"><img src="_pkg/step-6-sync.jpg" alt="Sync automatically" width="360"></p>
+<p align="center"><img src="_pkg/install.gif" alt="التثبيت داخل Claude Code" width="100%"></p>
+<p align="center"><img src="_pkg/add-marketplace.gif" alt="إضافة الماركت بليس" width="320"></p>
+
+
 ## كيف تستخدمه
 
 البلاجن يشتغل داخل **Claude Code** على الكمبيوتر، مش تطبيق جوال. بعد التثبيت، افتح Claude Code في المجلد اللي فيه الفيديو، واطلب منه بالعربي. أمثلة جاهزة للنسخ:
